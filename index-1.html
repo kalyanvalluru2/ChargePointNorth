@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChargePointNorth – EV Charging Stations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #00C896;
+      --green-dark: #00A87C;
+      --green-glow: rgba(0,200,150,0.15);
+      --navy: #0A1628;
+      --navy-mid: #0E1F3A;
+      --navy-light: #152847;
+      --white: #F4F9F7;
+      --gray: #8FA3B1;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,200,150,0.1);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.25rem;
+      color: var(--white); text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo span { color: var(--green); }
+    .logo-bolt { font-size: 1.4rem; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--gray); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green); color: var(--navy);
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.88rem;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 6% 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(to right, rgba(10,22,40,0.96) 0%, rgba(10,22,40,0.80) 55%, rgba(10,22,40,0.4) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/EV_Charging_Station.jpg/1280px-EV_Charging_Station.jpg') center/cover no-repeat;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,200,150,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,150,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,200,150,0.1); border: 1px solid rgba(0,200,150,0.3);
+      color: var(--green); font-size: 0.8rem; font-weight: 600;
+      padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.8rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '⚡'; }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--white); margin-bottom: 1.4rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--gray); line-height: 1.7;
+      max-width: 520px; margin-bottom: 2.4rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--navy);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.2s;
+      box-shadow: 0 0 30px rgba(0,200,150,0.3);
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,200,150,0.4); }
+    .btn-secondary {
+      border: 1px solid rgba(0,200,150,0.4); color: var(--green);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--green-glow); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+      color: var(--green);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 0.1rem; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 6%; }
+    .section-tag {
+      display: inline-block;
+      color: var(--green); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 540px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center; margin-top: 3rem;
+    }
+    .about-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .charge-icon-wrap {
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,150,0.12) 0%, transparent 70%);
+      border: 1px solid rgba(0,200,150,0.2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .charge-icon-wrap::before {
+      content: ''; position: absolute; inset: -20px; border-radius: 50%;
+      border: 1px dashed rgba(0,200,150,0.15);
+      animation: spin 20s linear infinite;
+    }
+    .charge-icon { font-size: 5rem; }
+    .about-features { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+    .feature-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 1.1rem 1.3rem;
+      transition: border-color 0.2s;
+    }
+    .feature-row:hover { border-color: rgba(0,200,150,0.3); }
+    .feature-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(0,200,150,0.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .feature-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .feature-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+
+    /* ── LOCATIONS ── */
+    #locations { background: var(--navy); }
+    .locations-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+    .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .location-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 1.6rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .location-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .location-card:hover { transform: translateY(-4px); border-color: rgba(0,200,150,0.25); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .location-card:hover::before { opacity: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .location-icon { font-size: 1.8rem; }
+    .status-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.8rem;
+      border-radius: 50px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .status-open { background: rgba(0,200,150,0.15); color: var(--green); border: 1px solid rgba(0,200,150,0.3); }
+    .status-coming { background: rgba(255,165,0,0.1); color: #FFB347; border: 1px solid rgba(255,165,0,0.25); }
+    .location-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .location-address { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.1rem; line-height: 1.5; }
+    .location-meta { display: flex; gap: 1.2rem; }
+    .meta-item { font-size: 0.8rem; color: var(--gray); display: flex; align-items: center; gap: 0.35rem; }
+    .meta-item strong { color: var(--white); font-weight: 500; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy-mid); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(0,200,150,0.1); border: 1px solid rgba(0,200,150,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item-label { font-size: 0.78rem; color: var(--gray); margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-item-value { font-weight: 500; font-size: 0.95rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.82rem; color: var(--gray); font-weight: 500; }
+    input, textarea, select {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: var(--font-body); font-size: 0.92rem;
+      transition: border-color 0.2s, background 0.2s; outline: none; width: 100%;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(0,200,150,0.5); background: rgba(0,200,150,0.04);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--green); color: var(--navy);
+      padding: 0.85rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem; border: none;
+      cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 0 20px rgba(0,200,150,0.25);
+    }
+    .form-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2.5rem 6%; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+    .footer-logo span { color: var(--green); }
+    footer p { font-size: 0.82rem; color: var(--gray); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      #hero { padding: 8rem 5% 4rem; }
+      .hero-stats { gap: 2rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      section { padding: 4rem 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="logo"><span class="logo-bolt">⚡</span>ChargePoint<span>North</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get Notified</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Now in Brampton, Ontario</div>
+      <h1>Fast, Reliable Charging<br/>for <em>Every Drive</em></h1>
+      <p class="hero-sub">ChargePointNorth is building Ontario's most accessible EV charging network — starting in Brampton and expanding across the region.</p>
+      <div class="hero-actions">
+        <a href="#locations" class="btn-primary">View Locations</a>
+        <a href="#about" class="btn-secondary">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Active Station</div>
+        </div>
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Coming Soon</div>
+        </div>
+        <div>
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Availability</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">About Us</div>
+        <h2>Charging Ontario's Electric Future</h2>
+        <p class="section-sub">ChargePointNorth was founded with a simple mission — make EV charging fast, easy, and accessible for every driver in Ontario. We're starting in Brampton and growing fast.</p>
+        <div class="about-features">
+          <div class="feature-row">
+            <div class="feature-icon">⚡</div>
+            <div>
+              <div class="feature-title">Fast DC Charging</div>
+              <div class="feature-desc">Level 2 and DC fast chargers compatible with all major EV brands.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">📍</div>
+            <div>
+              <div class="feature-title">Convenient Locations</div>
+              <div class="feature-desc">Stations placed at shopping centres, parking lots, and transit hubs.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">🌿</div>
+            <div>
+              <div class="feature-title">Government Backed</div>
+              <div class="feature-desc">Supported by Canadian federal and provincial EV infrastructure subsidies.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">🔔</div>
+            <div>
+              <div class="feature-title">Always Available</div>
+              <div class="feature-desc">24/7 access with real-time availability and remote monitoring.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="charge-icon-wrap">
+          <div class="charge-icon">🔋</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="locations">
+    <div class="locations-header">
+      <div>
+        <div class="section-tag">Our Network</div>
+        <h2>Find a Charging Station</h2>
+        <p class="section-sub">Our first station is live in Brampton. More locations coming soon across the GTA and beyond.</p>
+      </div>
+    </div>
+    <div class="locations-grid">
+
+      <div class="location-card">
+        <div class="card-top">
+          <div class="location-icon">🗺️</div>
+          <span class="status-badge status-open">Open Now</span>
+        </div>
+        <div class="location-name">Brampton — Station 1</div>
+        <div class="location-address">57 Mill St N, Unit 103<br/>Brampton, ON L6X 1S9</div>
+        <div class="location-meta">
+          <div class="meta-item">⚡ <strong>Level 2 + DC Fast</strong></div>
+          <div class="meta-item">🕐 <strong>24/7</strong></div>
+        </div>
+      </div>
+
+      <div class="location-card">
+        <div class="card-top">
+          <div class="location-icon">📍</div>
+          <span class="status-badge status-coming">Coming Soon</span>
+        </div>
+        <div class="location-name">Location TBA</div>
+        <div class="location-address">Greater Toronto Area<br/>Details to be announced</div>
+        <div class="location-meta">
+          <div class="meta-item">⚡ <strong>DC Fast Charging</strong></div>
+          <div class="meta-item">🔔 <strong>Notify Me</strong></div>
+        </div>
+      </div>
+
+      <div class="location-card">
+        <div class="card-top">
+          <div class="location-icon">📍</div>
+          <span class="status-badge status-coming">Coming Soon</span>
+        </div>
+        <div class="location-name">More Locations</div>
+        <div class="location-address">Ontario, Canada<br/>Expanding across the region</div>
+        <div class="location-meta">
+          <div class="meta-item">⚡ <strong>Multiple Chargers</strong></div>
+          <div class="meta-item">🔔 <strong>Stay Tuned</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Contact Us</h2>
+    <p class="section-sub">Have a question, want to partner with us, or get notified when a new station opens near you? We'd love to hear from you.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">info@chargepointnorth.ca</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Headquarters</div>
+            <div class="contact-item-value">Brampton, Ontario, Canada</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Response Time</div>
+            <div class="contact-item-value">Within 1–2 business days</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="John"/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com"/>
+        </div>
+        <div class="form-group">
+          <label for="reason">Reason for Contact</label>
+          <select id="reason">
+            <option value="">Select one…</option>
+            <option>Get notified about new stations</option>
+            <option>Business / Partnership inquiry</option>
+            <option>General question</option>
+            <option>Media inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <button class="form-submit">Send Message ⚡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">⚡ ChargePoint<span>North</span></div>
+    <p>© 2026 ChargePointNorth.ca — Brampton, Ontario</p>
+    <p style="font-size:0.8rem; color: var(--gray);">Powering Ontario's EV future.</p>
+  </footer>
+
+</body>
+</html>
